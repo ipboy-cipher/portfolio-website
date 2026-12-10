@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Desenvolvedor a trabalhar diante de monitores num estúdio tecnológico azul e violeta">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071326"/><stop offset=".55" stop-color="#10113a"/><stop offset="1" stop-color="#160b2c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#126bff" stop-opacity=".65"/><stop offset="1" stop-color="#126bff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#071b3d"/><stop offset="1" stop-color="#10102c"/></linearGradient>
+ <linearGradient id="hood" x2="1" y2="1"><stop stop-color="#18264c"/><stop offset=".55" stop-color="#090d1c"/><stop offset="1" stop-color="#28104a"/></linearGradient>
+ <linearGradient id="purple" x2="1"><stop stop-color="#257aff"/><stop offset="1" stop-color="#b33cff"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="48"/></filter>
+ </defs>
+ <rect width="1200" height="900" fill="url(#bg)"/>
+ <ellipse cx="650" cy="410" rx="480" ry="350" fill="url(#glow)"/>
+ <g opacity=".25" stroke="#3a72ff" fill="none"><path d="M0 180H1200M0 260H1200M0 680H1200"/><path d="M150 0V900M260 0V900M1050 0V900"/></g>
+ <g opacity=".6" filter="url(#blur)"><ellipse cx="220" cy="550" rx="170" ry="90" fill="#005dff"/><ellipse cx="1030" cy="600" rx="170" ry="110" fill="#922bff"/></g>
+ <g>
+  <rect x="65" y="190" width="430" height="300" rx="18" fill="#090e20" stroke="#2c83ff" stroke-width="5"/>
+  <rect x="82" y="207" width="396" height="266" rx="8" fill="url(#screen)"/>
+  <g stroke="#3b9cff" stroke-width="4" opacity=".85"><path d="M112 250h180M112 278h245M112 306h150M112 334h215M112 362h180M112 390h240M112 418h130"/></g>
+  <g stroke="#bd61ff" stroke-width="4" opacity=".8"><path d="M310 250h115M365 306h75M300 362h120M270 418h90"/></g>
+  <rect x="235" y="490" width="95" height="15" rx="5" fill="#243a66"/>
+  <rect x="180" y="505" width="210" height="14" rx="7" fill="#15203c"/>
+  <rect x="565" y="125" width="490" height="350" rx="18" fill="#080d1c" stroke="#8b52ff" stroke-width="5"/>
+  <rect x="582" y="142" width="456" height="316" rx="8" fill="url(#screen)"/>
+  <g fill="none" stroke-width="3"><path d="M615 190h180M615 218h260M615 246h210M615 274h310M615 302h175M615 330h250" stroke="#4ba8ff"/><path d="M680 358h210M650 386h280M720 414h170" stroke="#a45bff"/></g>
+  <path d="M790 475v35m-100 0h200" stroke="#243a66" stroke-width="15" stroke-linecap="round"/>
+  <rect x="1040" y="250" width="125" height="300" rx="14" fill="#080d1c" stroke="#315fff" stroke-width="4"/>
+  <g fill="#246fff"><circle cx="1102" cy="310" r="27"/><circle cx="1102" cy="400" r="27"/><circle cx="1102" cy="490" r="27"/></g>
+  <g fill="#a35bff"><circle cx="1102" cy="310" r="12"/><circle cx="1102" cy="400" r="12"/><circle cx="1102" cy="490" r="12"/></g>
+ </g>
+ <path d="M0 680Q300 620 600 690T1200 670V900H0Z" fill="#070a16"/>
+ <path d="M0 710H1200" stroke="url(#purple)" stroke-width="5" opacity=".8"/>
+ <!-- developer silhouette -->
+ <path d="M460 900Q475 680 580 580Q620 545 670 545Q735 545 780 590Q875 690 900 900Z" fill="url(#hood)" stroke="#334d9b" stroke-width="5"/>
+ <path d="M555 620Q540 485 620 420Q690 365 770 430Q830 500 795 625Q740 690 620 660Z" fill="#080b18" stroke="#4d63bc" stroke-width="6"/>
+ <path d="M555 520Q570 365 690 360Q815 370 820 530Q780 470 740 460Q660 490 555 520Z" fill="#090d1e" stroke="#6b45c9" stroke-width="6"/>
+ <path d="M585 600Q650 660 780 600" fill="none" stroke="#315baf" stroke-width="8"/>
+ <path d="M495 760Q650 690 845 760L930 900H420Z" fill="#080c1a" stroke="#263e83" stroke-width="5"/>
+ <path d="M550 745Q690 710 830 745" fill="none" stroke="#a04cff" stroke-width="5" opacity=".8"/>
+ <g fill="#d8d9ff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="695" y="790" font-size="30" letter-spacing="5">IPBOY CIPHER</text><text x="695" y="825" font-size="15" letter-spacing="6" fill="#a9b8ff">HACKING THE FUTURE</text></g>
+ <g fill="none" stroke="url(#purple)" stroke-width="3" opacity=".7"><circle cx="690" cy="490" r="265" stroke-dasharray="12 18"/><circle cx="690" cy="490" r="290" opacity=".45"/></g>
+</svg>

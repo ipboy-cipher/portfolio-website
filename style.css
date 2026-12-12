@@ -4,3 +4,42 @@
 
 /* Cache-busted absolute Pages asset path for reliable hero artwork loading. */
 .hero-art{background-repeat:no-repeat;background-color:#090d1c}
+
+/* Project catalog: filters, searchable cards and accessible detail dialog. */
+.project-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px}
+.project-filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-button{border:1px solid #ffffff20;background:#10111d;color:#b9b6cc;border-radius:6px;padding:10px 14px;font:600 11px "DM Sans",sans-serif;cursor:pointer;transition:all .2s}
+.filter-button:hover,.filter-button.active{color:#f4eaff;border-color:#a56af0;background:#7b3fe526}
+.project-search{display:flex;align-items:center;gap:9px;min-width:min(100%,240px);border:1px solid #ffffff20;background:#10111d;border-radius:6px;padding:0 12px;color:#c08aff}
+.project-search input{width:100%;background:transparent;border:0;outline:0;color:var(--text);padding:11px 0;font:12px "DM Sans",sans-serif}
+.project-search input::placeholder{color:#77758b}
+.catalog-count{font-size:10px;color:var(--muted2);margin:14px 0 0}
+.project-card[hidden]{display:none}
+.project-status{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;border-radius:30px;padding:5px 9px;font-size:9px;font-weight:700;letter-spacing:.2px;margin-bottom:10px}
+.project-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-progress{color:#c6a4ff;background:#8e52dc1c;border:1px solid #a66aff38}
+.status-completed{color:#8de3b8;background:#4bcb8715;border:1px solid #4bcb8740}
+.project-card-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.project-card-actions a,.details-button{display:inline-flex;align-items:center;gap:7px;color:#c59aff;font:700 11px "DM Sans",sans-serif}
+.details-button{border:0;background:transparent;padding:0;cursor:pointer}
+.project-card-actions a span,.details-button span{font-size:15px}
+.empty-projects{color:var(--muted);font-size:13px;padding:28px 0}
+.project-dialog{width:min(620px,calc(100% - 28px));max-height:min(86vh,800px);overflow:auto;background:#10111d;color:var(--text);border:1px solid #8e62c655;border-radius:12px;padding:30px;box-shadow:0 25px 100px #000b}
+.project-dialog::backdrop{background:#05050bd9;backdrop-filter:blur(7px)}
+.project-dialog form[method="dialog"]:first-child{display:flex;justify-content:flex-end;margin:-12px -12px 12px}
+.dialog-close{border:1px solid #ffffff20;background:#181827;color:#d7c1f9;border-radius:8px;width:36px;height:36px;font-size:25px;cursor:pointer}
+.project-dialog>.eyebrow{margin-bottom:12px}
+.project-dialog h2{font:800 clamp(27px,5vw,38px)/1.2 "Manrope",sans-serif;letter-spacing:-1px;margin:0 0 14px}
+.dialog-description{font-size:13px;color:var(--muted);line-height:1.9}
+.dialog-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}
+.dialog-meta>div{display:flex;flex-direction:column;gap:7px;background:#ffffff05;border:1px solid #ffffff12;border-radius:7px;padding:13px}
+.dialog-meta span{font-size:10px;color:var(--muted2)}
+.dialog-meta strong{font-size:12px;line-height:1.6;font-weight:600;overflow-wrap:anywhere}
+.project-dialog h3{font:700 14px "Manrope",sans-serif;margin:20px 0 10px}
+.project-dialog ul{padding-left:20px;color:var(--muted);font-size:12px;line-height:1.9}
+.project-dialog li::marker{color:#bd83ff}
+.dialog-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.dialog-actions form{margin:0}
+.dialog-actions .btn{cursor:pointer;font-family:"DM Sans",sans-serif}
+.dialog-note{font-size:10px;color:var(--muted2);margin-top:20px}
+@media(max-width:520px){.project-tools{align-items:stretch}.project-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.filter-button{padding:10px 6px;font-size:10px}.project-search{width:100%}.project-dialog{padding:22px 18px}.dialog-meta{grid-template-columns:1fr}.dialog-actions{align-items:stretch}.dialog-actions .btn{width:100%}}

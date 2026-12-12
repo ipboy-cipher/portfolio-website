@@ -68,3 +68,85 @@ if ("IntersectionObserver" in window && sections.length && navLinks.length) {
 
   sections.forEach(section => observer.observe(section));
 }
+
+ 
+// Project catalog: filter by status, search cards, and show details without leaving the site.
+const projectCards = [...document.querySelectorAll("#projectGrid .project-card")];
+const filterButtons = [...document.querySelectorAll(".filter-button")];
+const searchInput = document.getElementById("projectSearch");
+const catalogCount = document.getElementById("catalogCount");
+const emptyProjects = document.getElementById("emptyProjects");
+const projectDialog = document.getElementById("projectDialog");
+let currentProjectFilter = "all";
+
+function updateProjectCatalog() {
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase("pt");
+  let visible = 0;
+  projectCards.forEach(card => {
+    const matchesFilter = currentProjectFilter === "all" || card.dataset.status === currentProjectFilter;
+    const searchable = [card.dataset.title, card.dataset.description, card.dataset.category, card.dataset.technologies].join(" ").toLocaleLowerCase("pt");
+    const matchesSearch = !query || searchable.includes(query);
+    const show = matchesFilter && matchesSearch;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  if (catalogCount) catalogCount.textContent = visible === 1 ? "1 projeto no catálogo" : `${visible} projetos no catálogo`;
+  if (emptyProjects) emptyProjects.hidden = visible !== 0;
+}
+
+filterButtons.forEach(button => button.addEventListener("click", () => {
+  currentProjectFilter = button.dataset.filter || "all";
+  filterButtons.forEach(item => {
+    const active = item === button;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+  updateProjectCatalog();
+}));
+if (searchInput) searchInput.addEventListener("input", updateProjectCatalog);
+
+function openProjectDetails(card) {
+  if (!projectDialog || !card) return;
+  const categoryNames = {software:"Desenvolvimento de software",security:"Cibersegurança ética",ai:"Inteligência artificial",gis:"SIG e geotecnologias"};
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || "A confirmar";
+  };
+  setText("dialogTitle", card.dataset.title);
+  setText("dialogDescription", card.dataset.description);
+  setText("dialogCategory", categoryNames[card.dataset.category] || card.dataset.category);
+  setText("dialogTechnologies", (card.dataset.technologies || "A confirmar").split("|").join(", "));
+  setText("dialogCreated", card.dataset.created);
+  setText("dialogFinished", card.dataset.finished);
+  setText("dialogStatus", card.dataset.status === "completed" ? "Concluído" : "Em desenvolvimento");
+  const status = document.getElementById("dialogStatus");
+  if (status) {
+    status.className = "project-status " + (card.dataset.status === "completed" ? "status-completed" : "status-progress");
+  }
+  const features = document.getElementById("dialogFeatures");
+  if (features) {
+    features.replaceChildren();
+    (card.dataset.features || "").split("|").filter(Boolean).forEach(feature => {
+      const item = document.createElement("li");
+      item.textContent = feature;
+      features.appendChild(item);
+    });
+  }
+  const repoLink = document.getElementById("dialogRepo");
+  if (repoLink) repoLink.href = card.dataset.repo || "https://github.com/ipboy-cipher";
+  if (typeof projectDialog.showModal === "function") projectDialog.showModal();
+  else projectDialog.setAttribute("open", "");
+}
+
+document.querySelectorAll("[data-open-project]").forEach(button => {
+  button.addEventListener("click", () => openProjectDetails(button.closest(".project-card")));
+});
+if (projectDialog) {
+  projectDialog.addEventListener("click", event => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && projectDialog.open) projectDialog.close();
+  });
+}
+updateProjectCatalog();

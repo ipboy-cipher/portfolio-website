@@ -78,3 +78,7 @@
 .brand-copy small{color:#ffffff;font-size:9px;font-weight:600;opacity:1}
 @media(max-width:760px){.brand-copy small{display:block;color:#ffffff;font-size:8px;line-height:1.25;max-width:132px;white-space:normal;font-weight:600}}
 @media(max-width:430px){.brand-copy small{display:block;max-width:118px;font-size:7.5px;white-space:normal;line-height:1.2}}
+
+/* Ipboy Cipher personal brand mark */
+.brand-logo{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;filter:drop-shadow(0 0 9px #087bff35)}
+@media(max-width:430px){.brand-logo{width:38px;height:38px;flex-basis:38px}.brand{gap:9px}}

@@ -107,7 +107,7 @@ if (searchInput) searchInput.addEventListener("input", updateProjectCatalog);
 
 function openProjectDetails(card) {
   if (!projectDialog || !card) return;
-  const categoryNames = {software:"Desenvolvimento de software",security:"Cibersegurança ética",ai:"Inteligência artificial",gis:"SIG e geotecnologias"};
+  const categoryNames = {software:"Desenvolvimento de software",security:"Cibersegurança ética",ai:"Inteligência artificial",gis:"SIG e geotecnologias",web:"Desenvolvimento web"};
   const setText = (id, value) => {
     const element = document.getElementById(id);
     if (element) element.textContent = value || "A confirmar";
@@ -134,6 +134,11 @@ function openProjectDetails(card) {
   }
   const repoLink = document.getElementById("dialogRepo");
   if (repoLink) repoLink.href = card.dataset.repo || "https://github.com/ipboy-cipher";
+  const liveLink = document.getElementById("dialogLive");
+  if (liveLink) {
+    if (card.dataset.live) { liveLink.href = card.dataset.live; liveLink.hidden = false; }
+    else { liveLink.removeAttribute("href"); liveLink.hidden = true; }
+  }
   if (typeof projectDialog.showModal === "function") projectDialog.showModal();
   else projectDialog.setAttribute("open", "");
 }

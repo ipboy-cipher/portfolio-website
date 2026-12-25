@@ -70,3 +70,5 @@
 @media(max-width:1000px){.brand-copy small{font-size:8px}.topbar{gap:16px}}
 @media(max-width:760px){.brand-copy small{display:none}.proof-strip{padding:0 6vw 35px;grid-template-columns:repeat(2,minmax(0,1fr))}.proof-strip>div{padding:16px}.now-grid{grid-template-columns:1fr}.now-card p{min-height:0}.now-section{padding-top:75px;padding-bottom:75px}.hero-signature{font-size:9px}.toolbox{padding:19px}}
 @media(max-width:430px){.proof-strip strong{font-size:21px}.proof-strip span{font-size:9px}.services-list span{font-size:9px;padding:7px 8px}}
+
+.whatsapp-pending:disabled{opacity:.72;cursor:not-allowed;color:#aaa4bd;border-color:#ffffff20;background:#ffffff08}

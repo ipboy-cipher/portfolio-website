@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+<title id="title">Símbolo Ipboy Cipher</title><desc id="desc">Monograma IC azul e violeta com órbita e circuitos digitais.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00eaff"/><stop offset=".58" stop-color="#087bff"/><stop offset="1" stop-color="#b52cff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="80" cy="80" r="66" fill="none" stroke="#124d9d" stroke-width="2" stroke-dasharray="35 8 18 7 10 8" opacity=".8"/>
+<circle cx="80" cy="80" r="56" fill="none" stroke="#172c76" stroke-width="2" opacity=".85"/>
+<g fill="url(#g)" stroke="#00dfff" stroke-width="1.2" filter="url(#glow)">
+<path d="M34 46H67L54 59H34Z"/><path d="M34 63H49V112H34Z"/><path d="M34 119H49V133H34Z" fill="#a82cff" stroke="#a82cff"/>
+<path d="M78 48H126L138 60L127 70L119 62H91L78 75V92L91 105H120L129 97L139 108L126 120H82L65 103V67Z"/>
+</g>
+<g fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"><path d="M83 78H103L112 69H128"/><path d="M83 88H108L117 80H134"/><path d="M83 98H101L111 89H127"/></g><g fill="#080911" stroke="#00dfff" stroke-width="2"><circle cx="129" cy="69" r="3.2"/><circle cx="135" cy="80" r="3.2"/><circle cx="128" cy="89" r="3.2"/></g>
+<path d="M15 93C30 118 55 133 82 131C111 129 137 105 146 75C150 62 145 51 135 49C122 46 111 53 100 61" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+</svg>

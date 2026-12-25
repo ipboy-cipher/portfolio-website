@@ -72,3 +72,9 @@
 @media(max-width:430px){.proof-strip strong{font-size:21px}.proof-strip span{font-size:9px}.services-list span{font-size:9px;padding:7px 8px}}
 
 .whatsapp-pending:disabled{opacity:.72;cursor:not-allowed;color:#aaa4bd;border-color:#ffffff20;background:#ffffff08}
+
+
+/* Improve brand subtitle contrast and keep it visible on mobile. */
+.brand-copy small{color:#ffffff;font-size:9px;font-weight:600;opacity:1}
+@media(max-width:760px){.brand-copy small{display:block;color:#ffffff;font-size:8px;line-height:1.25;max-width:132px;white-space:normal;font-weight:600}}
+@media(max-width:430px){.brand-copy small{display:block;max-width:118px;font-size:7.5px;white-space:normal;line-height:1.2}}

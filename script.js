@@ -118,7 +118,7 @@ function openProjectDetails(card) {
   setText("dialogTechnologies", (card.dataset.technologies || "A confirmar").split("|").join(", "));
   setText("dialogCreated", card.dataset.created);
   setText("dialogFinished", card.dataset.finished);
-  setText("dialogStatus", card.dataset.status === "completed" ? "Concluído" : "Em desenvolvimento");
+  setText("dialogStatus", card.dataset.finished || (card.dataset.status === "completed" ? "Concluído" : "Em desenvolvimento"));
   const status = document.getElementById("dialogStatus");
   if (status) {
     status.className = "project-status " + (card.dataset.status === "completed" ? "status-completed" : "status-progress");

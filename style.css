@@ -82,3 +82,38 @@
 /* Ipboy Cipher personal brand mark */
 .brand-logo{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;filter:drop-shadow(0 0 9px #087bff35)}
 @media(max-width:430px){.brand-logo{width:38px;height:38px;flex-basis:38px}.brand{gap:9px}}
+
+
+/* IPBOY AI Agent chat widget */
+.ipboy-ai-launcher-wrap{position:fixed;right:24px;bottom:22px;z-index:900;display:flex;justify-content:flex-end;pointer-events:none}
+.ipboy-ai-launcher{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);padding:13px 16px;border:1px solid #9b6bdf80;border-radius:14px;background:linear-gradient(135deg,#17162bF5,#0d1020F5);color:#f5efff;box-shadow:0 12px 45px #0008,0 0 28px #7140b322;cursor:pointer;text-align:left;backdrop-filter:blur(16px);font-family:"DM Sans",sans-serif}
+.ipboy-ai-launcher:hover{border-color:#c59aff;transform:translateY(-2px)}
+.ipboy-ai-pulse{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:linear-gradient(135deg,#6540c8,#167bd6);font-size:21px}
+.ipboy-ai-launcher strong,.ipboy-ai-launcher small{display:block}
+.ipboy-ai-launcher strong{font:700 12px "Manrope",sans-serif}
+.ipboy-ai-launcher small{margin-top:4px;color:#aaa6c5;font-size:10px}
+.ipboy-ai-launcher-arrow{color:#c5a0ff;font-size:19px}
+.ipboy-chat[hidden]{display:none}
+.ipboy-chat{position:fixed;z-index:950;right:24px;bottom:92px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 125px));min-height:370px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #8e62c66b;border-radius:16px;background:#0d0e19;color:#f2efff;box-shadow:0 25px 100px #000b,0 0 35px #6e45b322;font-family:"DM Sans",sans-serif}
+.ipboy-chat-head{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(120deg,#17172b,#101322);border-bottom:1px solid #ffffff12}
+.ipboy-chat-avatar{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#7344cb,#1679cf);font:800 13px "Manrope",sans-serif}
+.ipboy-chat-heading{display:flex;flex:1;flex-direction:column;gap:5px}.ipboy-chat-heading strong{font:700 13px "Manrope",sans-serif}.ipboy-chat-heading span{display:flex;align-items:center;gap:6px;color:#aaa6bd;font-size:10px}.ipboy-chat-heading i{width:6px;height:6px;border-radius:50%;background:#72dfa5;box-shadow:0 0 8px #72dfa588}
+#ipboy-chat-close{width:33px;height:33px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#ded2f7;font-size:23px;cursor:pointer}
+.ipboy-chat-notice{padding:10px 13px;background:#9a6c1814;border-bottom:1px solid #e9b35d20;color:#c5bca9;font-size:10px;line-height:1.55}
+.ipboy-chat-messages{display:flex;flex:1;flex-direction:column;gap:13px;overflow-y:auto;padding:16px 13px;scroll-behavior:smooth}
+.ipboy-chat-message{max-width:91%;display:flex;flex-direction:column;gap:5px;align-self:flex-start}
+.ipboy-chat-message.user{align-self:flex-end;align-items:flex-end}
+.ipboy-chat-sender{color:#b997ff;font-size:9px;font-weight:700;letter-spacing:.6px}
+.ipboy-chat-message.user .ipboy-chat-sender{color:#8cc9ff}
+.ipboy-chat-message p{margin:0;padding:11px 12px;border:1px solid #ffffff12;border-radius:4px 12px 12px 12px;background:#171827;color:#e5e2f2;font-size:12px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.ipboy-chat-message.user p{border-color:#527dbb3d;border-radius:12px 4px 12px 12px;background:#17263d}
+.ipboy-chat-message.error p{border-color:#c66a6a55;color:#ffc7c7;background:#291719}
+.ipboy-chat-form{display:flex;align-items:flex-end;gap:9px;padding:12px;border-top:1px solid #ffffff12;background:#10111d}
+.ipboy-chat-form textarea{flex:1;max-height:115px;resize:vertical;min-width:0;padding:11px 12px;border:1px solid #ffffff20;border-radius:9px;outline:none;background:#0a0b14;color:#f2efff;font:12px/1.5 "DM Sans",sans-serif}
+.ipboy-chat-form textarea:focus{border-color:#a878e7}
+.ipboy-chat-form button{display:grid;place-items:center;width:41px;height:41px;flex:0 0 41px;border:0;border-radius:10px;background:linear-gradient(135deg,#7444ce,#187ed1);color:white;font-size:23px;cursor:pointer}
+.ipboy-chat-form button:disabled{opacity:.5;cursor:wait}
+.ipboy-chat-footer{display:flex;justify-content:space-between;gap:10px;padding:0 13px 12px;background:#10111d;color:#89869e;font-size:9px}
+.ipboy-chat-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){.ipboy-ai-launcher-wrap{right:12px;bottom:12px}.ipboy-ai-launcher{padding:10px 12px;gap:9px}.ipboy-ai-pulse{width:34px;height:34px;flex-basis:34px}.ipboy-ai-launcher strong{font-size:11px}.ipboy-chat{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(650px,calc(100dvh - 92px));min-height:340px}.ipboy-chat-notice{font-size:9px}.ipboy-chat-footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.ipboy-ai-launcher:hover{transform:none}.ipboy-chat-messages{scroll-behavior:auto}}

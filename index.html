@@ -125,6 +125,27 @@
   <div class="services-list"><span>Sites e páginas web</span><span>Automação com Python</span><span>Testes de segurança autorizados</span><span>Projetos SIG e mapas digitais</span></div>
   <div class="actions contact-actions"><a class="btn primary" href="https://github.com/ipboy-cipher" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow">↗</span></a><a class="btn secondary" id="whatsappButton" href="https://wa.me/244956748597?text=Ol%C3%A1%2C%20Ipboy%20Cipher!%20Vi%20o%20teu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Contactar Ipboy Cipher pelo WhatsApp">WhatsApp <span class="arrow">↗</span></a></div>
   <p class="contact-note">O botão abre uma conversa direta no WhatsApp com uma mensagem inicial pronta a editar.</p><span class="contact-signature">HACKING THE FUTURE.</span></section>
+
+<!-- IPBOY AI Agent: public portfolio chat. Do not submit confidential information. -->
+<section class="ipboy-ai-launcher-wrap" aria-label="Assistente de inteligência artificial">
+  <button class="ipboy-ai-launcher" id="ipboy-chat-open" type="button" aria-controls="ipboy-chat-widget" aria-expanded="false">
+    <span class="ipboy-ai-pulse" aria-hidden="true">✳</span><span><strong>Falar com o IPBOY AI</strong><small>Assistente experimental · Gemini</small></span><span class="ipboy-ai-launcher-arrow" aria-hidden="true">↗</span>
+  </button>
+</section>
+<section class="ipboy-chat" id="ipboy-chat-widget" aria-label="Chat com o IPBOY AI" hidden>
+  <header class="ipboy-chat-head"><div class="ipboy-chat-avatar" aria-hidden="true">AI</div><div class="ipboy-chat-heading"><strong>IPBOY AI Agent</strong><span><i></i> Assistente experimental</span></div><button id="ipboy-chat-close" type="button" aria-label="Fechar conversa">×</button></header>
+  <div class="ipboy-chat-notice">Não envies palavras-passe, chaves API, dados pessoais ou informação confidencial. As mensagens são enviadas ao serviço de IA para gerar respostas. O agente pode cometer erros.</div>
+  <div class="ipboy-chat-messages" id="ipboy-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+    <div class="ipboy-chat-message assistant"><span class="ipboy-chat-sender">IPBOY AI</span><p>Olá! Sou o IPBOY AI Agent. Posso ajudar com programação, Python, IA e tecnologia. O que gostarias de explorar?</p></div>
+  </div>
+  <form class="ipboy-chat-form" id="ipboy-chat-form">
+    <label class="ipboy-chat-sr-only" for="ipboy-chat-input">A tua mensagem</label>
+    <textarea id="ipboy-chat-input" name="message" rows="1" maxlength="4000" placeholder="Escreve a tua pergunta..." required></textarea>
+    <button id="ipboy-chat-send" type="submit" aria-label="Enviar mensagem"><span aria-hidden="true">↑</span></button>
+  </form>
+  <div class="ipboy-chat-footer"><span id="ipboy-chat-status" role="status">Liga ao agente quando enviares uma mensagem.</span><span>Máx. 4.000 caracteres</span></div>
+</section>
+
 </main>
 <footer><a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="assets/ipboy-cipher-mark.svg?v=1" alt="Logótipo Ipboy Cipher" width="48" height="48"><span class="brand-copy"><strong>IPBOY CIPHER</strong><small>Python · Cibersegurança · IA · Angola</small></span></a><p>Feito com curiosidade, intenção e código.</p><div class="footer-right"><span>© <span id="year"></span> Ipboy Cipher</span><a href="https://github.com/ipboy-cipher" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 </body></html>

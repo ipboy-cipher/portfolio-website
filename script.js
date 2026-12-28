@@ -155,3 +155,118 @@ if (projectDialog) {
   });
 }
 updateProjectCatalog();
+
+
+// IPBOY AI Agent portfolio chat. The API is public; no secret is stored in this frontend.
+(() => {
+  const API_URL = "https://ipboy-ai-agent.onrender.com/chat";
+  const openButton = document.getElementById("ipboy-chat-open");
+  const closeButton = document.getElementById("ipboy-chat-close");
+  const panel = document.getElementById("ipboy-chat-widget");
+  const form = document.getElementById("ipboy-chat-form");
+  const input = document.getElementById("ipboy-chat-input");
+  const sendButton = document.getElementById("ipboy-chat-send");
+  const messages = document.getElementById("ipboy-chat-messages");
+  const status = document.getElementById("ipboy-chat-status");
+  if (!openButton || !closeButton || !panel || !form || !input || !sendButton || !messages || !status) return;
+
+  let busy = false;
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    openButton.setAttribute("aria-expanded", String(open));
+    if (open) window.setTimeout(() => input.focus(), 50);
+  };
+  openButton.addEventListener("click", () => setOpen(panel.hidden));
+  closeButton.addEventListener("click", () => { setOpen(false); openButton.focus(); });
+
+  function addMessage(role, text, extraClass = "") {
+    const item = document.createElement("div");
+    item.className = "ipboy-chat-message " + role + (extraClass ? " " + extraClass : "");
+    const sender = document.createElement("span");
+    sender.className = "ipboy-chat-sender";
+    sender.textContent = role === "user" ? "TU" : "IPBOY AI";
+    const body = document.createElement("p");
+    body.textContent = text;
+    item.append(sender, body);
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+    return item;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || busy) return;
+    if (message.length > 4000) {
+      status.textContent = "A mensagem ultrapassa o limite de 4.000 caracteres.";
+      return;
+    }
+    busy = true;
+    input.value = "";
+    input.style.height = "auto";
+    addMessage("user", message);
+    const pending = addMessage("assistant", "A pensar…");
+    pending.querySelector("p").setAttribute("aria-label", "O agente está a preparar uma resposta");
+    sendButton.disabled = true;
+    input.disabled = true;
+    status.textContent = "A contactar o agente…";
+    try {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 45000);
+      let response;
+      try {
+        response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+          signal: controller.signal
+        });
+      } finally {
+        window.clearTimeout(timeout);
+      }
+      let data = {};
+      try { data = await response.json(); } catch (_) {}
+      pending.remove();
+      if (!response.ok) {
+        let explanation = "O agente não conseguiu responder.";
+        if (response.status === 429) explanation = "O limite temporário de pedidos foi atingido. Aguarda um pouco e tenta novamente.";
+        else if (response.status === 502 || response.status === 503 || response.status === 504) explanation = "O serviço de IA está temporariamente indisponível. Tenta novamente mais tarde.";
+        else if (response.status === 422) explanation = "A mensagem não foi aceite. Confirma o texto e tenta novamente.";
+        else if (response.status === 404) explanation = "O endpoint do agente não foi encontrado.";
+        addMessage("assistant", explanation, "error");
+        status.textContent = "Pedido não concluído.";
+        return;
+      }
+      if (typeof data.answer !== "string" || !data.answer.trim()) {
+        addMessage("assistant", "O serviço respondeu num formato inesperado. Tenta novamente.", "error");
+        status.textContent = "Resposta inválida.";
+        return;
+      }
+      addMessage("assistant", data.answer);
+      status.textContent = "Resposta recebida.";
+    } catch (error) {
+      pending.remove();
+      const messageText = error && error.name === "AbortError"
+        ? "A resposta demorou demasiado. Tenta novamente."
+        : "Não foi possível ligar ao agente. Verifica a ligação ou a configuração CORS do servidor.";
+      addMessage("assistant", messageText, "error");
+      status.textContent = "Falha de ligação.";
+    } finally {
+      busy = false;
+      sendButton.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  });
+
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 115) + "px";
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+})();
